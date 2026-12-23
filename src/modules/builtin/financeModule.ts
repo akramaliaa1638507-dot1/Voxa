@@ -1,0 +1,65 @@
+import type { VoxaModule } from '../types.ts';
+
+export const financeModule: VoxaModule = {
+  id: 'finance',
+  name: 'Home & Finance',
+  description:
+    'Voice expense & income tracker, monthly budget summary, and grocery shopping list creator with instant WhatsApp share.',
+  iconKey: 'wallet',
+  category: 'finance',
+  builtIn: true,
+  supportsPdfExport: true,
+  systemPromptTemplate:
+    'Extract personal finance entries (expense or income with amount, currency, category, date, notes) OR grocery shopping list items (name, quantity, estimated price) in the exact language spoken by the user.',
+  routingKeywords: [
+    'expense',
+    'spent',
+    'spend',
+    'income',
+    'salary',
+    'budget',
+    'grocery',
+    'groceries',
+    'shopping',
+    'bought',
+    'paid',
+    'saving',
+    'utilities',
+    'rent',
+    'خرچ',
+    'آمدنی',
+    'تنخواہ',
+    'بجٹ',
+    'راشن',
+    'سودا',
+    'خریداری',
+    'مصروف',
+    'بقالة',
+    'gasto',
+    'presupuesto',
+  ],
+  fields: [
+    { key: 'entryType', label: 'Type', type: 'select', options: ['expense', 'income'] },
+    { key: 'title', label: 'Description', type: 'text', required: true },
+    { key: 'amount', label: 'Amount', type: 'number', required: true },
+    { key: 'category', label: 'Category', type: 'text', placeholder: 'Groceries, Bills, Salary' },
+    { key: 'date', label: 'Date', type: 'date' },
+  ],
+  examplePrompts: [
+    {
+      label: 'Log Expense (EN)',
+      lang: 'en',
+      text: 'Spent 1500 rupees on groceries today.',
+    },
+    {
+      label: 'Grocery List (EN)',
+      lang: 'en',
+      text: 'Add to shopping list: 2 kg flour, 1 liter cooking oil, tomatoes 1 kg, tea pack.',
+    },
+    {
+      label: 'خرچ لکھیں (اردو)',
+      lang: 'ur',
+      text: 'آج بجلی کے بل پر 8500 روپے خرچ ہوئے اور گھر کے راشن کے لیے آٹا، تیل اور دودھ لکھ دیں۔',
+    },
+  ],
+};

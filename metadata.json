@@ -1,0 +1,6 @@
+{
+  "name": "VoxaOS",
+  "description": "Bilingual Urdu & English voice AI workspace featuring a voice command dashboard, Doctor Mode PDF prescription generator, and Office Mode email and task assistant.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

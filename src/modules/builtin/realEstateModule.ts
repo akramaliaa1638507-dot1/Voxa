@@ -1,0 +1,67 @@
+import type { VoxaModule } from '../types.ts';
+
+export const realEstateModule: VoxaModule = {
+  id: 'realestate',
+  name: 'Real Estate & Property',
+  description:
+    'Voice-based property listing generator, rent/sale agreement drafts, client requirement matcher, and quick WhatsApp property cards.',
+  iconKey: 'home',
+  category: 'realestate',
+  builtIn: true,
+  supportsPdfExport: true,
+  systemPromptTemplate:
+    'Act as a real estate agency assistant. Parse spoken property listings, rent/sale agreement drafts, or buyer/tenant client requirements accurately in the user’s language. Include realistic structure for title, deal type (sale or rent), property type, location, size, bedrooms, price/budget, highlights, contact info, and clean draft agreement text when requested.',
+  routingKeywords: [
+    'property',
+    'house',
+    'flat',
+    'apartment',
+    'plot',
+    'marla',
+    'kanal',
+    'sqft',
+    'rent',
+    'lease',
+    'sale',
+    'tenant',
+    'landlord',
+    'buyer',
+    'dealer',
+    'estate',
+    'مکان',
+    'پلاٹ',
+    'فلیٹ',
+    'کرایہ',
+    'مرلہ',
+    'کنال',
+    'فروخت',
+    'عقار',
+    'إيجار',
+    'inmueble',
+  ],
+  fields: [
+    { key: 'title', label: 'Property Title', type: 'text', required: true },
+    { key: 'dealType', label: 'Deal Type', type: 'select', options: ['sale', 'rent'] },
+    { key: 'location', label: 'Location / Society', type: 'text' },
+    { key: 'size', label: 'Size', type: 'text', placeholder: 'e.g. 5 Marla / 1200 sqft' },
+    { key: 'price', label: 'Price / Rent', type: 'number' },
+    { key: 'highlights', label: 'Highlights / Agreement Draft', type: 'textarea' },
+  ],
+  examplePrompts: [
+    {
+      label: 'Property Listing (EN)',
+      lang: 'en',
+      text: 'List a 5 marla brand new house for sale in Bahria Town Phase 8, 4 bedrooms, modern kitchen, demand 2.4 crore PKR.',
+    },
+    {
+      label: 'Rent Agreement (EN)',
+      lang: 'en',
+      text: 'Draft a 1-year rent agreement for a 2-bedroom flat in Gulshan Block 7 at 45000 rupees per month with 2 months security deposit.',
+    },
+    {
+      label: 'کرایہ کی تفصیل (اردو)',
+      lang: 'ur',
+      text: 'ماڈل ٹاؤن میں تین کمروں کا پورشن کرایہ پر درکار ہے، زیادہ سے زیادہ بجٹ 55 ہزار روپے ماہانہ، کلائنٹ کا نام عمران۔',
+    },
+  ],
+};

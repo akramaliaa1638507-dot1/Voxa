@@ -1,0 +1,67 @@
+import type { VoxaModule } from '../types.ts';
+
+export const shopkeeperModule: VoxaModule = {
+  id: 'shopkeeper',
+  name: 'Shopkeeper & POS',
+  description:
+    'Voice-activated billing & inventory calculator. Speak items and prices in any language for instant Thermal Receipt / Invoice, Print, PDF, and WhatsApp share.',
+  iconKey: 'receipt',
+  category: 'commerce',
+  builtIn: true,
+  supportsPdfExport: true,
+  systemPromptTemplate:
+    'Act as a fast multilingual POS billing assistant. Parse every spoken item, quantity, unit, and price carefully (supporting "1 Olpers milk 90 rupees, 2 bread 240 rupees" where 2 bread 240 means either unit price 120 or line total 240 — interpret naturally and specify unitPrice accurately!). Extract customer name, phone, currency, discount, taxPercent, cashReceived, and notes in the spoken language.',
+  routingKeywords: [
+    'bill',
+    'pos',
+    'receipt',
+    'invoice',
+    'rupees',
+    'rs',
+    'pkr',
+    'pack',
+    'milk',
+    'bread',
+    'sugar',
+    'flour',
+    'rice',
+    'shop',
+    'sell',
+    'sold',
+    'total',
+    'change',
+    'بل',
+    'رسید',
+    'روپے',
+    'دکان',
+    'آٹا',
+    'چینی',
+    'دودھ',
+    'فاتورة',
+    'बिल',
+    'factura',
+  ],
+  fields: [
+    { key: 'customerName', label: 'Customer Name', type: 'text', placeholder: 'Walk-in Customer' },
+    { key: 'items', label: 'Line Items', type: 'textarea', description: 'Itemized quantity and prices' },
+    { key: 'total', label: 'Total Amount', type: 'number' },
+    { key: 'paymentMethod', label: 'Payment Method', type: 'select', options: ['cash', 'card', 'transfer', 'credit'] },
+  ],
+  examplePrompts: [
+    {
+      label: 'Grocery Bill (EN)',
+      lang: 'en',
+      text: '1 Olpers milk small pack 90 rupees, 2 bread 240 rupees, 1 dozen eggs 320 rupees. Customer paid 1000 rupees cash.',
+    },
+    {
+      label: 'بل بنائیں (اردو)',
+      lang: 'ur',
+      text: 'دو کلو چینی 300 روپے، ایک کلو چاول 380 روپے، ایک پیکٹ چائے پتی 420 روپے۔ گاہک علی نے 1500 روپے دیے۔',
+    },
+    {
+      label: 'فاتورة (AR)',
+      lang: 'ar',
+      text: 'فاتورة للعميل أحمد: 2 حليب بسعر 15 ريال، 3 خبز بسعر 9 ريال، 1 جبن بسعر 20 ريال.',
+    },
+  ],
+};
