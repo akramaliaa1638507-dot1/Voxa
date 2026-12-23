@@ -1,0 +1,71 @@
+import type { VoxaModule } from '../types.ts';
+
+export const doctorModule: VoxaModule = {
+  id: 'doctor',
+  name: 'Doctor Mode',
+  description:
+    'Dictate patient symptoms, vitals, and medications in any language to generate structured prescriptions with multilingual patient advice and A4 PDF export.',
+  iconKey: 'stethoscope',
+  category: 'clinical',
+  builtIn: true,
+  supportsPdfExport: true,
+  systemPromptTemplate:
+    'Extract structured clinical prescription data: patient name, age, gender, vitals, chief complaint, diagnosis, medications (keep drug names standard clinical English), dosage, frequency, duration, adviceEn (English), adviceLocal (in the patient/doctor spoken language, defaulting to Urdu if input is English), and followUpDate.',
+  routingKeywords: [
+    'patient',
+    'prescription',
+    'rx',
+    'medicine',
+    'tablet',
+    'syrup',
+    'fever',
+    'pain',
+    'diagnosis',
+    'dosage',
+    'doctor',
+    'مریض',
+    'نسخہ',
+    'دوائی',
+    'بخار',
+    'مريض',
+    'وصفة',
+    'دواء',
+    'receta',
+    'paciente',
+    'ordonnance',
+    'मरीज',
+    'दवाई',
+  ],
+  fields: [
+    { key: 'patientName', label: 'Patient Name', type: 'text', required: true },
+    { key: 'patientAge', label: 'Age', type: 'text' },
+    { key: 'patientGender', label: 'Gender', type: 'select', options: ['Male', 'Female', 'Other'] },
+    { key: 'complaint', label: 'Chief Complaint', type: 'textarea' },
+    { key: 'diagnosis', label: 'Diagnosis', type: 'text' },
+    { key: 'adviceEn', label: 'Advice (English)', type: 'textarea' },
+    { key: 'adviceLocal', label: 'Patient Advice (Local Language)', type: 'textarea' },
+    { key: 'followUpDate', label: 'Follow-Up Date', type: 'date' },
+  ],
+  examplePrompts: [
+    {
+      label: 'English Rx',
+      lang: 'en',
+      text: 'Patient Bilal Ahmed, 34 male, BP 120/80, temp 101F. Fever and sore throat for 3 days. Amoxicillin 500mg TDS for 5 days, Paracetamol 500mg SOS. Follow up in 5 days.',
+    },
+    {
+      label: 'اردو نسخہ',
+      lang: 'ur',
+      text: 'مریضہ ثنا خان، عمر 27 سال، پیٹ میں جلن دو دن سے۔ اومیپرازول 20 ملی گرام صبح ناشتے سے پہلے سات دن کے لیے۔',
+    },
+    {
+      label: 'وصفة عربية',
+      lang: 'ar',
+      text: 'المريض خالد عمر، 40 سنة، صداع وحرارة خفيفة منذ يومين. باراسيتامول 500 ملغ مرتين يومياً لمدة ثلاثة أيام.',
+    },
+    {
+      label: 'Receta (ES)',
+      lang: 'es',
+      text: 'Paciente María López, 31 años, tos seca y fiebre leve. Paracetamol 500mg cada 8 horas por 4 días y líquidos abundantes.',
+    },
+  ],
+};
